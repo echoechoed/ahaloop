@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="AhaLoop turns a student's first reasoning mistake into an interactive counterexample." />
+    <title>AhaLoop · Learn from the first crack</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <header class="topbar">
+      <a class="brand" href="#">Aha<span>Loop</span></a>
+      <div class="topbar-right">
+        <span class="track-pill">OpenAI Build Week · Education</span>
+        <span class="mode-dot" id="mode-indicator">Checking mode…</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="eyebrow"><span></span> The anti-answer machine</div>
+        <h1>Don’t show me the answer.<br /><em>Show me where my thinking changed.</em></h1>
+        <p>Paste a solution or photograph your work. AhaLoop finds the first reasoning crack, builds a counterexample you can touch, and checks whether the insight transfers.</p>
+        <div class="loop-strip" aria-label="Learning loop">
+          <span><b>1</b> Attempt</span><i>→</i><span><b>2</b> Diagnose</span><i>→</i><span><b>3</b> Predict</span><i>→</i><span><b>4</b> Test</span><i>→</i><span><b>5</b> Transfer</span>
+        </div>
+      </section>
+
+      <section class="workspace" id="workspace">
+        <div class="input-panel">
+          <div class="panel-heading">
+            <div><span class="section-number">01</span><h2>Bring your thinking</h2></div>
+            <button class="text-button" id="load-example">Load example ↗</button>
+          </div>
+
+          <label for="problem">The problem</label>
+          <textarea id="problem" rows="3" placeholder="Example: Solve x² = x."></textarea>
+
+          <label for="reasoning">Your steps, exactly as you wrote them</label>
+          <textarea id="reasoning" rows="6" placeholder="1. I divided both sides by x…"></textarea>
+
+          <div class="or-row"><span>or add your handwritten work</span></div>
+          <label class="upload-zone" for="image-input" id="upload-zone">
+            <input type="file" id="image-input" accept="image/*" />
+            <div class="upload-icon">↥</div>
+            <div><strong>Drop a photo here</strong><small>PNG or JPG · up to 6 MB</small></div>
+            <img id="image-preview" alt="Preview of uploaded work" />
+          </label>
+
+          <button class="primary-button" id="analyze-button">
+            <span>Find the first crack</span><b>→</b>
+          </button>
+          <p class="input-note">AhaLoop diagnoses reasoning, not intelligence. Your first attempt is evidence—not a score.</p>
+        </div>
+
+        <aside class="preview-panel">
+          <div class="panel-heading compact"><div><span class="section-number">PREVIEW</span><h2>Your learning loop</h2></div></div>
+          <div class="empty-preview" id="empty-preview">
+            <div class="orbit"><span></span><i></i><b></b></div>
+            <h3>A mistake is about to become an experiment.</h3>
+            <p>We’ll locate the earliest break—not pile explanations onto the final answer.</p>
+          </div>
+          <div class="mini-timeline">
+            <div class="active"><span>1</span><p><b>First crack</b><small>Earliest unsupported step</small></p></div>
+            <div><span>2</span><p><b>Prediction</b><small>Commit before reveal</small></p></div>
+            <div><span>3</span><p><b>Counterexample</b><small>Make the belief testable</small></p></div>
+            <div><span>4</span><p><b>Transfer</b><small>Prove the insight travels</small></p></div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="results hidden" id="results" aria-live="polite">
+        <div class="result-head">
+          <div><span class="eyebrow"><span></span> Your AhaLoop</span><h2 id="result-topic">Reasoning diagnosis</h2></div>
+          <span class="ai-badge" id="ai-badge">GPT-5.6</span>
+        </div>
+
+        <article class="result-card crack-card">
+          <div class="card-index">01</div>
+          <div class="card-content">
+            <div class="card-kicker">The first crack <span id="confidence"></span></div>
+            <blockquote id="break-quote"></blockquote>
+            <h3 id="break-title"></h3>
+            <p id="break-explanation"></p>
+            <div class="belief-chip"><span>Hidden belief</span><p id="hidden-belief"></p></div>
+          </div>
+        </article>
+
+        <article class="result-card prediction-card">
+          <div class="card-index">02</div>
+          <div class="card-content">
+            <div class="card-kicker">Predict before the reveal</div>
+            <h3 id="prediction-question"></h3>
+            <div class="choice-grid" id="prediction-options"></div>
+            <div class="feedback-box hidden" id="prediction-feedback"></div>
+          </div>
+        </article>
+
+        <article class="result-card lab-card locked" id="lab-card">
+          <div class="card-index">03</div>
+          <div class="card-content">
+            <div class="card-kicker">Counterexample lab <span class="lock-label" id="lock-label">Answer the prediction to unlock</span></div>
+            <h3 id="lab-title"></h3>
+            <div class="lab-shell">
+              <div class="slider-row"><label id="slider-label" for="lab-slider">x</label><input type="range" id="lab-slider" /><output id="slider-output">0</output></div>
+              <div class="compare-grid">
+                <div><span id="left-label">x²</span><strong id="left-value">0</strong></div>
+                <div class="equal-sign" id="equal-sign">=</div>
+                <div><span id="right-label">x</span><strong id="right-value">0</strong></div>
+              </div>
+              <div class="match-meter"><div id="match-fill"></div></div>
+              <p class="match-copy" id="match-copy"></p>
+            </div>
+            <div class="insight-box"><span>Aha</span><p id="lab-insight"></p></div>
+          </div>
+        </article>
+
+        <article class="result-card transfer-card">
+          <div class="card-index">04</div>
+          <div class="card-content">
+            <div class="card-kicker">Transfer check</div>
+            <h3 id="transfer-question"></h3>
+            <div class="choice-grid" id="transfer-options"></div>
+            <div class="feedback-box hidden" id="transfer-feedback"></div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer><span>AhaLoop</span><p>Built with Codex + GPT-5.6 for OpenAI Build Week 2026.</p><p>Attempts deserve curiosity.</p></footer>
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
