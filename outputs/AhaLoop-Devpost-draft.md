@@ -80,8 +80,8 @@ Next steps include teacher-facing misconception summaries, support for more coun
 
 ## Required custom answers
 
-- **Submitter Type:** awaiting confirmation
-- **Country of Residence:** awaiting confirmation
+- **Submitter Type:** Individual
+- **Country of Residence:** United Kingdom
 - **Category:** Education
 - **Code repository URL:** missing
 - **Judge test URL/instructions:** optional; public deployment recommended
@@ -103,8 +103,8 @@ Next steps include teacher-facing misconception summaries, support for more coun
 - [x] README with setup and AI-usage explanation
 - [x] Dated Git repository initialized
 - [ ] Live GPT-5.6 API response tested
-- [ ] Public or judge-accessible GitHub repository
-- [ ] Relevant license if repository is public
+- [ ] Public GitHub repository (local Git history is ready)
+- [x] MIT License for the public repository
 - [ ] Public YouTube demo under three minutes
 - [ ] `/feedback` Session ID
 - [ ] Final user review and approval

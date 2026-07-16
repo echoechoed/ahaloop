@@ -2,6 +2,8 @@
 
 **OpenAI Build Week 2026 · Education track**
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-1c5a40.svg)](LICENSE)
+
 AhaLoop turns a student's earliest reasoning mistake into an interactive counterexample. Instead of giving away the final answer, it asks the learner to predict an outcome, lets them test the hidden belief, and checks transfer with a fresh problem.
 
 ## Why this is different
@@ -47,3 +49,7 @@ Codex was used throughout product ideation, competition-requirement analysis, in
 ## Submission reminder
 
 The Devpost entry needs a public YouTube video under three minutes with narration, a testable repository, setup instructions, a project description, the Education category, and the `/feedback` session ID from the primary Codex build task.
+
+## License
+
+Released under the MIT License.
