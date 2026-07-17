@@ -1,0 +1,4 @@
+interface:
+  display_name: "AhaLoop Coach"
+  short_description: "Turn reasoning mistakes into guided experiments"
+  default_prompt: "Use $ahaloop-coach to diagnose my first reasoning break without giving away the answer."
