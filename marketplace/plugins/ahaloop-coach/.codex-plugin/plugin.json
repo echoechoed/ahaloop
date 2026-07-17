@@ -1,0 +1,29 @@
+{
+  "name": "ahaloop-coach",
+  "version": "0.1.0",
+  "description": "A GPT-5.6 diagnostic tutor that turns the earliest reasoning break into a guided experiment.",
+  "author": {
+    "name": "Ke Liu",
+    "email": "ke.liu-13@postgrad.manchester.ac.uk",
+    "url": "https://github.com/echoechoed"
+  },
+  "homepage": "https://github.com/echoechoed/ahaloop",
+  "repository": "https://github.com/echoechoed/ahaloop",
+  "license": "MIT",
+  "keywords": ["education", "tutoring", "reasoning", "misconceptions", "gpt-5.6"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "AhaLoop Coach",
+    "shortDescription": "Turn reasoning mistakes into guided experiments.",
+    "longDescription": "AhaLoop finds the earliest unsupported step in typed or photographed student work, asks the learner to predict an outcome, reveals a minimal counterexample, and checks transfer without requiring an API key.",
+    "developerName": "Ke Liu",
+    "category": "Education",
+    "capabilities": ["Interactive", "Multimodal"],
+    "websiteURL": "https://github.com/echoechoed/ahaloop",
+    "defaultPrompt": [
+      "Find the first crack in my reasoning without giving me the answer.",
+      "Turn this mistake into a counterexample I can predict.",
+      "Check whether I can transfer this idea to a new problem."
+    ]
+  }
+}
