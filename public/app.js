@@ -18,7 +18,7 @@ async function checkMode() {
   try {
     const status = await fetch("/api/health").then((response) => response.json());
     const indicator = $("#mode-indicator");
-    indicator.textContent = status.mode === "live" ? `Live · ${status.model}` : "Demo mode";
+    indicator.textContent = status.mode === "live" ? `Optional API · ${status.model}` : "Web demo · no API key";
     indicator.classList.toggle("live", status.mode === "live");
   } catch {
     $("#mode-indicator").textContent = "Offline";
