@@ -210,5 +210,5 @@ const server = createServer(async (req, res) => {
 
 server.listen(PORT, HOST, () => {
   console.log(`AhaLoop is running at http://${HOST}:${PORT}`);
-  console.log(process.env.OPENAI_API_KEY ? `Live AI mode · ${MODEL}` : "Demo mode · add OPENAI_API_KEY for live analysis");
+  console.log(process.env.OPENAI_API_KEY ? `Optional API mode · ${MODEL}` : "Web demo mode · install AhaLoop Coach for live GPT-5.6 without an API key");
 });
